@@ -64,6 +64,23 @@ def main() -> int:
         failures,
     )
     assert_true("TrueFast" in index, "project list must include TrueFast", failures)
+    assert_true('id="papers"' in index, "home page must include a dedicated Papers section", failures)
+    assert_true(
+        "site.data.papers" in index,
+        "Papers section must render from the reusable papers data file",
+        failures,
+    )
+    papers = read("_data/papers.yml")
+    assert_true(
+        "Center-Surround Improves Multimodal Learning" in papers,
+        "papers data must include the 2026 multimodal learning paper",
+        failures,
+    )
+    assert_true(
+        "10.1007/978-3-032-22193-3_22" in papers,
+        "multimodal learning paper must link to its DOI",
+        failures,
+    )
     assert_true("https://gettruefast.com" in index, "TrueFast card must link to the website", failures)
     assert_true(
         "https://apps.apple.com/us/app/truefast/id6762436547" in index,
@@ -73,6 +90,17 @@ def main() -> int:
     assert_true(
         "canvas.style.width = size + 'px'" in default and "canvas.style.height = size + 'px'" in default,
         "globe canvas must set explicit CSS dimensions for Safari",
+        failures,
+    )
+    assert_true('id="theme-picker"' in default, "navigation must include a color theme picker", failures)
+    assert_true(
+        "prefers-color-scheme: light" in default,
+        "system theme must respect the visitor's light-mode preference",
+        failures,
+    )
+    assert_true(
+        "localStorage.setItem('evan-theme', theme)" in default,
+        "explicit theme selections must be remembered",
         failures,
     )
     assert_true(

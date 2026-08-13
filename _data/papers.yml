@@ -1,0 +1,31 @@
+- year: 2026
+  type: Conference paper
+  title: Center-Surround Improves Multimodal Learning
+  authors: Marc Estafanous, Evan Mattson, and Erhan Guven
+  venue: Communications in Computer and Information Science, vol. 2932 (CSCE 2025)
+  pages: 290–303
+  description: >-
+    A bio-inspired center-surround preprocessing layer for visual and audio neural
+    networks that improves learning speed and accuracy in smaller models.
+  url: https://doi.org/10.1007/978-3-032-22193-3_22
+  link_label: Read on Springer
+  doi: 10.1007/978-3-032-22193-3_22
+  tags:
+    - Multimodal Learning
+    - Neural Networks
+    - Bio-inspired AI
+
+- year: 2011
+  type: Conference abstract
+  title: "From ³He to Xe: Adsorption Isotherms on the Same Batch of BuckyPearls™ Carbon Nanotube Bundles"
+  authors: Oscar Vilches, Evan Mattson, Kristine Kim, and David Cobden
+  venue: APS March Meeting 2011, Bulletin of the American Physical Society, vol. 56, no. 1
+  description: >-
+    Experimental research comparing noble-gas adsorption isotherms on a shared
+    sample of carbon nanotube bundles.
+  url: https://meetings.aps.org/Meeting/MAR11/Session/A28.10
+  link_label: View APS abstract
+  tags:
+    - Materials Science
+    - Carbon Nanotubes
+    - Adsorption

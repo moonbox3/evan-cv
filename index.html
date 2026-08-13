@@ -98,21 +98,6 @@ layout: default
       <a href="https://pathwyze.net" target="_blank" rel="noopener noreferrer" class="project-link">Visit Pathwyze &rarr;</a>
     </div>
 
-    <div class="project-card reveal">
-      <span class="project-icon" aria-hidden="true">&#9878;</span>
-      <h3 class="project-name">Published Research</h3>
-      <p class="project-desc">
-        Carbon nanotube adsorption studies.
-        The work connects materials science with computational modeling.
-      </p>
-      <div class="project-tags">
-        <span class="ptag">Research</span>
-        <span class="ptag">Materials Science</span>
-        <span class="ptag">Publication</span>
-      </div>
-      <a href="https://meetings.aps.org/Meeting/MAR11/Session/A28.10" target="_blank" rel="noopener noreferrer" class="project-link">View abstract &rarr;</a>
-    </div>
-
     <div class="project-card reveal reveal-d1">
       <span class="project-icon" aria-hidden="true">&#9733;</span>
       <h3 class="project-name">Green Lighting China</h3>
@@ -130,10 +115,46 @@ layout: default
   </div>
 </section>
 
+<!-- ==================== PAPERS ==================== -->
+<section class="section" id="papers">
+  <h2 class="section-label reveal">
+    <span class="num">02</span>
+    <span class="slash">//</span>
+    Papers
+  </h2>
+  <div class="paper-list">
+    {% for paper in site.data.papers %}
+      <article class="paper-card reveal{% if forloop.index == 2 %} reveal-d1{% endif %}">
+        <div class="paper-meta">
+          <span class="paper-year">{{ paper.year }}</span>
+          <span>{{ paper.type }}</span>
+        </div>
+        <h3 class="paper-title">{{ paper.title }}</h3>
+        <p class="paper-authors">{{ paper.authors }}</p>
+        <p class="paper-venue">
+          <cite>{{ paper.venue }}</cite>{% if paper.pages %}, pp. {{ paper.pages }}{% endif %}
+        </p>
+        <p class="paper-desc">{{ paper.description }}</p>
+        <div class="paper-footer">
+          <div class="project-tags">
+            {% for tag in paper.tags %}
+              <span class="ptag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" class="project-link">
+            {{ paper.link_label }} &rarr;
+          </a>
+        </div>
+        {% if paper.doi %}<p class="paper-doi">doi:{{ paper.doi }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
 <!-- ==================== BLOG ==================== -->
 <section class="section" id="blog">
   <h2 class="section-label reveal">
-    <span class="num">02</span>
+    <span class="num">03</span>
     <span class="slash">//</span>
     Blog
   </h2>
@@ -161,7 +182,7 @@ layout: default
 <!-- ==================== ABOUT ==================== -->
 <section class="section" id="about">
   <h2 class="section-label reveal">
-    <span class="num">03</span>
+    <span class="num">04</span>
     <span class="slash">//</span>
     About
   </h2>
@@ -192,7 +213,7 @@ layout: default
 <!-- ==================== EXPERIENCE ==================== -->
 <section class="section" id="experience">
   <h2 class="section-label reveal">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <span class="slash">//</span>
     Experience
   </h2>
@@ -245,7 +266,7 @@ layout: default
 <!-- ==================== SKILLS ==================== -->
 <section class="section" id="skills">
   <h2 class="section-label reveal">
-    <span class="num">05</span>
+    <span class="num">06</span>
     <span class="slash">//</span>
     Skills
   </h2>
@@ -302,7 +323,7 @@ layout: default
 <!-- ==================== EDUCATION ==================== -->
 <section class="section" id="education">
   <h2 class="section-label reveal">
-    <span class="num">06</span>
+    <span class="num">07</span>
     <span class="slash">//</span>
     Education
   </h2>
@@ -326,7 +347,7 @@ layout: default
 <!-- ==================== CONTACT ==================== -->
 <section class="section" id="contact">
   <h2 class="section-label reveal">
-    <span class="num">07</span>
+    <span class="num">08</span>
     <span class="slash">//</span>
     Contact
   </h2>
