@@ -30,9 +30,15 @@ layout: default
 
 <article>
   <header class="post-header">
-    <a href="/blog" class="post-back">&larr; Back to blog</a>
+    <a href="/blog/" class="post-back">&larr; Back to blog</a>
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-meta">By {{ site.author.name }} &middot; {{ page.date | date: "%B %d, %Y" }}</p>
+    <p class="post-meta">
+      By {{ site.author.name }} &middot;
+      {% if page.last_modified_at %}Published {% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      {% if page.last_modified_at %}
+        &middot; Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %Y" }}</time>
+      {% endif %}
+    </p>
   </header>
   <aside class="author-bio" aria-label="Author">
     <div class="author-bio-inner">

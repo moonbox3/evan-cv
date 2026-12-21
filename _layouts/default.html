@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   {% assign page_title = page.title | default: "Principal Software Engineer" %}
-  {% if page.title %}
+  {% if page.seo_title %}
+    {% assign full_title = page.seo_title %}
+  {% elsif page.title %}
     {% capture full_title %}{{ page.title }} — {{ site.title }}{% endcapture %}
   {% else %}
     {% capture full_title %}{{ site.title }} — Principal Software Engineer{% endcapture %}
