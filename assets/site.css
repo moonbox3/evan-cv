@@ -246,6 +246,40 @@ h1 span,
   color: var(--secondary);
   min-height: 44px;
 }
+.latest-post {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  max-width: 520px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 8px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.latest-post span:first-child {
+  flex: none;
+  color: var(--secondary);
+  font: 14px/1.4 var(--mono);
+}
+.latest-post span:last-child {
+  color: var(--accent);
+}
+.latest-post:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .latest-post {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 14px;
+  }
+}
 .art {
   position: relative;
   width: 98%;
