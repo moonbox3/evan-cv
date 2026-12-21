@@ -27,3 +27,9 @@ test('repeated initialization does not duplicate events; click remains safe when
  const f=fixture({pathname:'/blog/article/'});f.run();assert.equal(f.listeners.length,1);f.click('https://evanm.me/blog/another',null);assert.equal(f.calls.length,1);assert.equal(f.calls[0][2].page_location,'https://evanm.me/blog/');
  const blocked=fixture({gtag:()=>{throw Error('blocked')}});assert.doesNotThrow(()=>blocked.click('mailto:private@example.com','.contact-row'));
 });
+test('RollBloom uses the existing project website event only for the official host', () => {
+  const f = fixture();
+  f.click('https://rollbloom.app', '.project-card');
+  f.click('https://rollbloom.app.example.com', '.project-card');
+  assert.deepEqual(f.calls.map(call => call[1]), ['cv_project_website_click']);
+});

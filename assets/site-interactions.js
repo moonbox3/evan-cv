@@ -20,7 +20,7 @@
     if (anchor.closest('.project-card')) {
       if (host === 'apps.apple.com') return 'cv_app_store_click';
       if (host === 'github.com' || host === 'www.github.com') return 'cv_project_github_click';
-      if (['dozibabymonitor.app', 'gettruefast.com', 'pathwyze.net', 'www.pathwyze.net'].includes(host)) return 'cv_project_website_click';
+      if (['rollbloom.app', 'dozibabymonitor.app', 'gettruefast.com'].includes(host)) return 'cv_project_website_click';
       return null;
     }
     if (anchor.closest('.paper-card')) return 'cv_paper_click';

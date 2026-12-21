@@ -2,49 +2,78 @@
 layout: default
 ---
 
-<!-- ==================== HERO ==================== -->
 <section class="hero" id="top">
-  <span class="hero-greeting">Hello, I'm</span>
-  <h1 class="hero-name">Evan Mattson</h1>
-  <p class="hero-title">
-    Principal Software Engineer<span class="sep">&middot;</span>Microsoft
-  </p>
-  <p class="hero-tagline">
-    I build tools for AI agents. My work spans framework design, SDKs, and multi-agent orchestration.
-  </p>
-  <p class="hero-location" role="button" tabindex="0" aria-label="View cities I've lived in">
-    <span class="pin">&#9670;</span> Seoul, South Korea
-  </p>
-  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  <div class="intro">
+    <h1>Evan Mattson<span>.</span></h1>
+    <p class="role">Principal Software Engineer at <strong><i aria-hidden="true"></i>Microsoft</strong></p>
+    <p class="summary">I work on Microsoft Foundry Agent Service, helping developers build and run AI agents.</p>
+    <div class="actions">
+      <a class="primary" href="#projects">View my work <span>↓</span></a>
+      <a class="contact-row social" href="https://github.com/moonbox3" aria-label="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <a class="contact-row social" href="https://linkedin.com/in/evanrmattson" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M4 9h3.4v11H4zm1.7-5.4a2 2 0 1 0 0 4 2 2 0 0 0 0-4M10 9v11h3.3v-5.5c0-3.6 3.8-3.6 3.8 0V20h3.3v-6.6c0-5.3-5.1-5.4-7.1-2.9V9Z"/></svg></a>
+    </div>
+    <button class="hero-location" role="button" aria-label="View cities I've lived in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Seoul, South Korea</button>
+  </div>
+  <figure class="art">
+    <canvas id="knot" tabindex="0" aria-label="Trefoil knot. Drag or use arrow keys to rotate."></canvas>
+    <figcaption>Drag to rotate</figcaption>
+  </figure>
+  <script src="/assets/knot.js" defer></script>
 </section>
 
 <!-- ==================== PROJECTS ==================== -->
 <section class="section" id="projects">
-  <h2 class="section-label reveal">
-    <span class="num">01</span>
-    <span class="slash">//</span>
-    Projects
-  </h2>
+  <h2 class="section-label">Selected work</h2>
   <div class="project-grid">
 
-    <div class="project-card reveal">
-      <span class="project-icon" aria-hidden="true">&#9881;</span>
-      <h3 class="project-name">Agent Framework SDK</h3>
+    <div class="project-card featured"><div>
+      <h3 class="project-name">Microsoft Agent Framework SDK</h3>
       <p class="project-desc">
-        Core developer on Microsoft's Agent Framework SDK, shipping it to General availability.
-        I focus on multi-agent workflows, orchestration, and developer-first APIs.
+        I was a core developer on the SDK, shipping it to General availability. I focused on APIs for passing context between agents and coordinating their work.
       </p>
       <div class="project-tags">
         <span class="ptag">AI Agents</span>
         <span class="ptag">SDK</span>
-        <span class="ptag">TypeScript</span>
+        <span class="ptag">Python</span>
+        <span class="ptag">.NET</span>
         <span class="ptag">Open Source</span>
       </div>
-      <a href="https://github.com/microsoft/agent-framework" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+      <a href="https://github.com/microsoft/agent-framework" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub ↗</a></div>
+      <fieldset class="workflow">
+        <legend>Compare code review workflows</legend>
+        <input type="radio" name="pattern" id="parallel" checked>
+        <label for="parallel">Parallel</label>
+        <input type="radio" name="pattern" id="sequence">
+        <label for="sequence">Sequential</label>
+        <div class="branches">
+          <img src="/assets/workflow.svg" alt="One input branches into three agents and their outputs merge.">
+          <p>Three agents check the same patch for bugs, missing tests and unclear naming. A final step merges their findings.</p>
+        </div>
+        <div class="chain">
+          <img src="/assets/sequence.svg" alt="Three agents pass their results down a single chain.">
+          <p>One agent finds a bug, the next writes a failing test, and the last proposes a fix. Each step needs the previous result.</p>
+        </div>
+      </fieldset>
     </div>
 
-    <div class="project-card reveal reveal-d1">
-      <span class="project-icon" aria-hidden="true">&#127769;</span>
+    <div class="project-card">
+      <h3 class="project-name">RollBloom</h3>
+      <p class="project-desc">
+        An iPhone and iPad app for freeing up space. Compress videos, compare copies,
+        and review similar photos and screenshots, all on device.
+      </p>
+      <div class="project-tags">
+        <span class="ptag">iOS</span>
+        <span class="ptag">iPadOS</span>
+        <span class="ptag">Video Compression</span>
+      </div>
+      <div class="project-links">
+        <a href="https://rollbloom.app" target="_blank" rel="noopener noreferrer" class="project-link">Website &rarr;</a>
+        <a href="https://apps.apple.com/app/id6845392259" target="_blank" rel="noopener noreferrer" class="project-link">App Store &rarr;</a>
+      </div>
+    </div>
+
+    <div class="project-card">
       <h3 class="project-name">Dozi Baby Monitor</h3>
       <p class="project-desc">
         An iOS baby monitor with real-time audio and background alerts.
@@ -55,15 +84,13 @@ layout: default
         <span class="ptag">Swift</span>
         <span class="ptag">App Store</span>
       </div>
-      <div class="project-links" style="display:flex;gap:1rem;align-items:center;margin-top:1rem;">
-        <a href="https://dozibabymonitor.app" target="_blank" rel="noopener noreferrer" class="project-link" style="margin-top:0;">Website &rarr;</a>
-        <span style="color:var(--text-muted);font-size:0.75rem;">|</span>
-        <a href="https://apps.apple.com/us/app/dozi-baby-monitor/id6760961312" target="_blank" rel="noopener noreferrer" class="project-link" style="margin-top:0;">App Store &rarr;</a>
+      <div class="project-links">
+        <a href="https://dozibabymonitor.app" target="_blank" rel="noopener noreferrer" class="project-link">Website &rarr;</a>
+        <a href="https://apps.apple.com/us/app/dozi-baby-monitor/id6760961312" target="_blank" rel="noopener noreferrer" class="project-link">App Store &rarr;</a>
       </div>
     </div>
 
-    <div class="project-card reveal">
-      <span class="project-icon" aria-hidden="true">&#9201;</span>
+    <div class="project-card">
       <h3 class="project-name">TrueFast</h3>
       <p class="project-desc">
         A clean intermittent fasting timer for iPhone, iPad, and Apple Watch.
@@ -75,40 +102,9 @@ layout: default
         <span class="ptag">Health</span>
         <span class="ptag">App Store</span>
       </div>
-      <div class="project-links" style="display:flex;gap:1rem;align-items:center;margin-top:1rem;">
-        <a href="https://gettruefast.com" target="_blank" rel="noopener noreferrer" class="project-link" style="margin-top:0;">Website &rarr;</a>
-        <span style="color:var(--text-muted);font-size:0.75rem;">|</span>
-        <a href="https://apps.apple.com/us/app/truefast/id6762436547" target="_blank" rel="noopener noreferrer" class="project-link" style="margin-top:0;">App Store &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <span class="project-icon" aria-hidden="true">&#9670;</span>
-      <h3 class="project-name">Pathwyze</h3>
-      <p class="project-desc">
-        A retirement planning tool built around probability, not single-point forecasts.
-        It uses Monte Carlo simulations and scenario testing to show which choices change the odds.
-      </p>
-      <div class="project-tags">
-        <span class="ptag">Next.js</span>
-        <span class="ptag">React</span>
-        <span class="ptag">Finance</span>
-        <span class="ptag">SaaS</span>
-      </div>
-      <a href="https://pathwyze.net" target="_blank" rel="noopener noreferrer" class="project-link">Visit Pathwyze &rarr;</a>
-    </div>
-
-    <div class="project-card reveal reveal-d1">
-      <span class="project-icon" aria-hidden="true">&#9733;</span>
-      <h3 class="project-name">Green Lighting China</h3>
-      <p class="project-desc">
-        Keynote speaker at the Green Lighting China Forum in 2014.
-        I presented on sustainable technology and energy-efficient systems.
-      </p>
-      <div class="project-tags">
-        <span class="ptag">Speaking</span>
-        <span class="ptag">Energy</span>
-        <span class="ptag">Sustainability</span>
+      <div class="project-links">
+        <a href="https://gettruefast.com" target="_blank" rel="noopener noreferrer" class="project-link">Website &rarr;</a>
+        <a href="https://apps.apple.com/us/app/truefast/id6762436547" target="_blank" rel="noopener noreferrer" class="project-link">App Store &rarr;</a>
       </div>
     </div>
 
@@ -117,14 +113,10 @@ layout: default
 
 <!-- ==================== PAPERS ==================== -->
 <section class="section" id="papers">
-  <h2 class="section-label reveal">
-    <span class="num">02</span>
-    <span class="slash">//</span>
-    Papers
-  </h2>
+  <h2 class="section-label">Research</h2>
   <div class="paper-list">
     {% for paper in site.data.papers %}
-      <article class="paper-card reveal{% if forloop.index == 2 %} reveal-d1{% endif %}">
+      <article class="paper-card">
         <div class="paper-meta">
           <span class="paper-year">{{ paper.year }}</span>
           <span>{{ paper.type }}</span>
@@ -151,212 +143,55 @@ layout: default
   </div>
 </section>
 
-<!-- ==================== BLOG ==================== -->
-<section class="section" id="blog">
-  <h2 class="section-label reveal">
-    <span class="num">03</span>
-    <span class="slash">//</span>
-    Blog
-  </h2>
-  {% if site.posts.size > 0 %}
-    <div class="blog-list">
-      {% for post in site.posts limit:3 %}
-        <a href="{{ post.url }}" class="blog-card reveal{% if forloop.index == 2 %} reveal-d1{% elsif forloop.index == 3 %} reveal-d2{% endif %}">
-          <p class="blog-card-date">{{ post.date | date: "%B %d, %Y" }}</p>
-          <h3 class="blog-card-title">{{ post.title }}</h3>
-          {% if post.description %}
-            <p class="blog-card-excerpt">{{ post.description }}</p>
-          {% endif %}
-          <span class="blog-card-link">Read more &rarr;</span>
-        </a>
-      {% endfor %}
-    </div>
-    {% if site.posts.size > 3 %}
-      <a href="/blog" class="blog-view-all reveal">View all posts &rarr;</a>
+<div class="profile-grid">
+  <!-- ==================== BLOG ==================== -->
+  <section class="section" id="blog">
+    <h2 class="section-label">Writing</h2>
+    {% if site.posts.size > 0 %}
+      <div class="blog-list">
+        {% for post in site.posts limit:3 %}
+          <a href="{{ post.url }}" class="blog-card">
+            <p class="blog-card-date">{{ post.date | date: "%B %d, %Y" }}</p>
+            <h3 class="blog-card-title">{{ post.title }}</h3>
+            {% if post.description %}
+              <p class="blog-card-excerpt">{{ post.description }}</p>
+            {% endif %}
+            <span class="blog-card-link">Read more &rarr;</span>
+          </a>
+        {% endfor %}
+      </div>
+      {% if site.posts.size > 3 %}
+        <a href="/blog" class="blog-view-all">View all posts &rarr;</a>
+      {% endif %}
+    {% else %}
+      <p class="about-text">Coming soon &mdash; thoughts on AI, engineering, and developer tools.</p>
     {% endif %}
-  {% else %}
-    <p class="about-text reveal">Coming soon &mdash; thoughts on AI, engineering, and developer tools.</p>
-  {% endif %}
-</section>
+  </section>
 
-<!-- ==================== ABOUT ==================== -->
-<section class="section" id="about">
-  <h2 class="section-label reveal">
-    <span class="num">04</span>
-    <span class="slash">//</span>
-    About
-  </h2>
-  <div class="reveal reveal-d1">
-    <p class="about-text">
-      <strong>Principal Software Engineer</strong> in Microsoft's
-      <strong>CoreAI Tools and Platform</strong> organization, based in Seoul.
-      I build developer tools and infrastructure for AI systems.
-      That work spans agent frameworks, SDKs, and developer experiences.
-    </p>
-    <p class="about-text">
-      My background spans platform engineering, cloud infrastructure,
-      and AI systems. I care about tools that help developers move from
-      experiments to reliable production software.
-    </p>
-  </div>
-  <div class="reveal reveal-d2">
-    <p class="languages-label">Languages</p>
-    <div class="languages">
-      <div class="lang">English<small>Native</small></div>
-      <div class="lang">Spanish<small>Native / Bilingual</small></div>
-      <div class="lang">French<small>Native / Bilingual</small></div>
-      <div class="lang">Korean<small>Working Proficiency</small></div>
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about">
+    <h2 class="section-label">About</h2>
+    <div>
+      <p class="about-text">
+        I’m a software engineer based in Seoul.
+        My path to AI ran through physics, cloud infrastructure and developer tools.
+      </p>
+      <p class="about-text">
+        I’m interested in what happens when an agent hands work to another agent.
+        What context should travel with the task? How can a developer trace a failure back to the right step?
+      </p>
     </div>
-  </div>
-</section>
-
-<!-- ==================== EXPERIENCE ==================== -->
-<section class="section" id="experience">
-  <h2 class="section-label reveal">
-    <span class="num">05</span>
-    <span class="slash">//</span>
-    Experience
-  </h2>
-  <div class="exp-list">
-
-    <div class="exp-item reveal">
-      <p class="exp-date">2024 &mdash; Present</p>
-      <h3 class="exp-role">Principal Software Engineer</h3>
-      <p class="exp-company">Microsoft &middot; CoreAI Tools and Platform &middot; Seoul, South Korea</p>
-      <div class="exp-desc">
-        <ul>
-          <li>Driving AI developer tools and infrastructure in the CoreAI organization</li>
-          <li>Contributing to the Microsoft Agent Framework SDK, reaching Release Candidate milestone</li>
-          <li>Building developer experiences for AI-powered multi-agent workflows</li>
-          <!-- Add more details here -->
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <p class="exp-date">2021 &mdash; 2024</p>
-      <h3 class="exp-role">Senior Software Engineer</h3>
-      <p class="exp-company">Microsoft &middot; Redmond, WA</p>
-      <div class="exp-desc">
-        <ul>
-          <li>Platform engineering and developer tools</li>
-          <li>Cloud infrastructure and service architecture</li>
-          <!-- Add more details here -->
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <p class="exp-date">2013 &mdash; 2021</p>
-      <h3 class="exp-role">Earlier Career</h3>
-      <p class="exp-company">New York, NY &middot; Various Roles</p>
-      <div class="exp-desc">
-        <ul>
-          <li>Engineering and technical leadership across multiple domains</li>
-          <li>Keynote speaker at Green Lighting China Forum (2014)</li>
-          <!-- Add more details here -->
-        </ul>
-        <span class="exp-badge">Difference Maker Award &mdash; 2013, 2015</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ==================== SKILLS ==================== -->
-<section class="section" id="skills">
-  <h2 class="section-label reveal">
-    <span class="num">06</span>
-    <span class="slash">//</span>
-    Skills
-  </h2>
-  <div class="skills-list">
-
-    <div class="reveal">
-      <p class="skill-group-label">AI &amp; Machine Learning</p>
-      <div class="skill-tags">
-        <span class="stag">Large Language Models</span>
-        <span class="stag">Agent Frameworks</span>
-        <span class="stag">AI Infrastructure</span>
-        <span class="stag">Multi-Agent Systems</span>
-        <span class="stag">ML Pipelines</span>
-      </div>
-    </div>
-
-    <div class="reveal reveal-d1">
-      <p class="skill-group-label">Languages &amp; Frameworks</p>
-      <div class="skill-tags">
-        <span class="stag">TypeScript</span>
-        <span class="stag">Python</span>
-        <span class="stag">C#</span>
-        <span class="stag">.NET</span>
-        <span class="stag">Node.js</span>
-        <span class="stag">React</span>
-      </div>
-    </div>
-
-    <div class="reveal reveal-d2">
-      <p class="skill-group-label">Cloud &amp; Infrastructure</p>
-      <div class="skill-tags">
-        <span class="stag">Azure</span>
-        <span class="stag">Cloud Architecture</span>
-        <span class="stag">Platform Engineering</span>
-        <span class="stag">CI/CD</span>
-        <span class="stag">Distributed Systems</span>
-      </div>
-    </div>
-
-    <div class="reveal reveal-d3">
-      <p class="skill-group-label">Developer Experience</p>
-      <div class="skill-tags">
-        <span class="stag">SDK Design</span>
-        <span class="stag">API Design</span>
-        <span class="stag">Developer Tools</span>
-        <span class="stag">Technical Writing</span>
-        <span class="stag">Open Source</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ==================== EDUCATION ==================== -->
-<section class="section" id="education">
-  <h2 class="section-label reveal">
-    <span class="num">07</span>
-    <span class="slash">//</span>
-    Education
-  </h2>
-  <div class="edu-list">
-
-    <div class="edu-item reveal">
-      <p class="edu-degree">M.S. Computer Science / Artificial Intelligence</p>
-      <p class="edu-school">Johns Hopkins Whiting School of Engineering</p>
-      <p class="edu-date">2022 &mdash; 2026 (Expected)</p>
-    </div>
-
-    <div class="edu-item reveal reveal-d1">
-      <p class="edu-degree">B.S. Physics</p>
-      <p class="edu-school">University of Washington, Seattle</p>
-      <p class="edu-date">2007 &mdash; 2011</p>
-    </div>
-
-  </div>
-</section>
+    <a class="project-link" href="/cv/">View my CV &rarr;</a>
+  </section>
+</div>
 
 <!-- ==================== CONTACT ==================== -->
 <section class="section" id="contact">
-  <h2 class="section-label reveal">
-    <span class="num">08</span>
-    <span class="slash">//</span>
-    Contact
-  </h2>
-  <p class="contact-intro reveal">
-    Interested in collaborating or just want to say hello?
-    I'm always open to connecting with people working on
-    interesting problems.
-  </p>
-  <div class="contact-links reveal reveal-d1">
+  <div>
+    <h2 class="section-label">Contact</h2>
+    <p class="contact-intro">Working on AI agents or developer tools? I’d love to hear what you’re building.</p>
+  </div>
+  <div class="contact-links">
     <a href="https://linkedin.com/in/evanrmattson" class="contact-row" target="_blank" rel="noopener noreferrer">
       <span class="contact-label">LinkedIn</span>
       <span>/in/evanrmattson</span>

@@ -1,10 +1,11 @@
 title: Evan Mattson
 description: >-
   Evan Mattson is a Principal Software Engineer at Microsoft in Seoul,
-  building AI developer tools, agent frameworks, and multi-agent orchestration systems.
+  working on Microsoft Foundry Agent Service. He previously worked on the Microsoft Agent Framework SDK.
 url: "https://evanm.me"
 permalink: /blog/:title/
 exclude:
+  - DESIGN.md
   - .DS_Store
   - tests
   - seo-audits

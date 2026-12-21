@@ -1,0 +1,10 @@
+{
+  "name": "Evan Mattson",
+  "short_name": "Evan Mattson",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    { "src": "/assets/brand/avatar-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/09-original.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

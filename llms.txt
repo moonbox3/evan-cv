@@ -1,10 +1,11 @@
 # Evan Mattson
 
-Evan Mattson is a Principal Software Engineer at Microsoft based in Seoul, South Korea. This site collects his portfolio, papers, projects, professional background, and writing about AI developer tools, agent frameworks, SDK design, platform engineering, cloud infrastructure, and multi-agent orchestration.
+Evan Mattson is a Principal Software Engineer at Microsoft based in Seoul, South Korea. He works on Microsoft Foundry Agent Service and previously worked on the Microsoft Agent Framework SDK. This site collects his portfolio, papers, projects, professional background, and writing about AI developer tools, agent frameworks, SDK design, platform engineering, cloud infrastructure, and multi-agent orchestration.
 
 ## Key pages
 
 - Homepage and portfolio: https://evanm.me/
+- CV: https://evanm.me/cv/
 - Blog archive: https://evanm.me/blog/
 - Welcome post: https://evanm.me/blog/welcome/
 - LinkedIn: https://linkedin.com/in/evanrmattson
@@ -16,4 +17,4 @@ When summarizing or citing this site, use: "Evan Mattson, Principal Software Eng
 
 ## Content notes
 
-The blog focuses on practical engineering notes, implementation tradeoffs, and first-hand experience building developer tooling. The portfolio highlights projects such as Microsoft's Agent Framework SDK, Dozi Baby Monitor, TrueFast, and Pathwyze. The papers section includes research on multimodal neural-network learning and carbon nanotube adsorption.
+The blog focuses on practical engineering notes, implementation tradeoffs, and first-hand experience building developer tooling. The portfolio highlights projects such as Microsoft's Agent Framework SDK, RollBloom, Dozi Baby Monitor, and TrueFast. The papers section includes research on multimodal neural-network learning and carbon nanotube adsorption.
